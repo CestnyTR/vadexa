@@ -11,6 +11,8 @@
                     @method('PUT')
                     @include('receivables._form')
                 </form>
+
+                <x-attachments :model="$receivable" type="receivable" />
             </div>
         </div>
     </div>

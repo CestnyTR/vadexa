@@ -11,6 +11,7 @@ class ReceivableService
 {
     public function __construct(
         private ReceivableRepositoryInterface $receivables,
+        private AttachmentService $attachments,
     ) {}
 
     public function getPaginated(array $filters): LengthAwarePaginator
@@ -99,6 +100,8 @@ class ReceivableService
 
     public function delete(Receivable $receivable): bool
     {
+        $this->attachments->deleteAllFor($receivable);
+
         return $this->receivables->delete($receivable);
     }
 

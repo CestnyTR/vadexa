@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\CommandCenterController;
 use App\Http\Controllers\CustomerController;
@@ -46,6 +47,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('customers', CustomerController::class)->except('show');
     Route::resource('receivables', ReceivableController::class)->except('show');
     Route::resource('tasks', TaskController::class)->except('show');
+
+    // File / image attachments (receivables, customers)
+    Route::post('/attachments', [AttachmentController::class, 'store'])->name('attachments.store');
+    Route::get('/attachments/{attachment}', [AttachmentController::class, 'show'])->name('attachments.show');
+    Route::delete('/attachments/{attachment}', [AttachmentController::class, 'destroy'])->name('attachments.destroy');
 
     // Log pages
     Route::get('/sms-logs', [SmsLogController::class, 'index'])->name('sms-logs.index');

@@ -12,6 +12,7 @@ class CustomerService
     public function __construct(
         private CustomerRepositoryInterface $customers,
         private QuotaService $quota,
+        private AttachmentService $attachments,
     ) {}
 
     public function getPaginated(?string $search = null): LengthAwarePaginator
@@ -38,6 +39,10 @@ class CustomerService
 
     public function delete(Customer $customer): bool
     {
+        // Receivables cascade at DB level, so their files must be removed here.
+        $customer->receivables()->get()->each(fn ($r) => $this->attachments->deleteAllFor($r));
+        $this->attachments->deleteAllFor($customer);
+
         return $this->customers->delete($customer);
     }
 }

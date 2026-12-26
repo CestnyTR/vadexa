@@ -333,6 +333,7 @@
                     <a href="{{ route('dashboard', ['tab' => $tab]) }}" class="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200">İptal</a>
                 </div>
             </form>
+            <x-attachments :model="$editReceivable" type="receivable" />
         </x-slideover>
     @endif
 

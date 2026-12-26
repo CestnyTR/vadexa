@@ -11,6 +11,8 @@
                     @method('PUT')
                     @include('customers._form')
                 </form>
+
+                <x-attachments :model="$customer" type="customer" />
             </div>
         </div>
     </div>
